@@ -4,32 +4,91 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px; /* keeps sections from hiding under the navbar */
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #f5f5f5;
     color: #333;
 }
 
-header {
+/* ---------- Navbar ---------- */
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* logo on the left, links on the right */
+    align-items: center;            /* center them vertically */
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background: #222;
     color: white;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 0 20px;
+    min-height: 70px;
 }
 
-nav a {
+.logo {
+    font-size: 28px;
+}
+
+.logo a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
 }
 
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    background: #444;
+}
+
+/* The three-line menu button, only shown on phones */
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    width: 26px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+/* ---------- Hero ---------- */
+
 .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* center vertically */
+    align-items: center;     /* center horizontally */
+    min-height: 320px;
     background: #ff6f61;
     color: white;
     text-align: center;
-    padding: 80px 20px;
+    padding: 60px 20px;
 }
 
 .hero h2 {
@@ -50,17 +109,26 @@ nav a {
     display: inline-block;
 }
 
+.btn:hover {
+    background: #444;
+}
+
+/* ---------- Products ---------- */
+
 .products {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap;         /* cards move to a new row when there is no space */
     justify-content: center;
     gap: 20px;
     padding: 40px 20px;
 }
 
 .card {
-    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 220px;
+    background: white;
     padding: 15px;
     text-align: center;
     border-radius: 10px;
@@ -79,9 +147,75 @@ nav a {
     margin-bottom: 10px;
 }
 
+/* ---------- Footer ---------- */
+
 footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     background: #222;
     color: white;
-    text-align: center;
     padding: 20px;
+}
+
+/* ---------- Tablets: two cards per row ---------- */
+
+@media (max-width: 1000px) {
+    .card {
+        width: calc(50% - 10px);
+        max-width: 320px;
+    }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+    .menu-btn {
+        display: flex;
+    }
+
+    /* Hidden until the menu button is pressed, then opens under the navbar */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #222;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px 20px;
+        border-top: 1px solid #444;
+        border-radius: 0;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .products {
+        gap: 15px;
+        padding: 25px 15px;
+    }
+
+    .card {
+        width: calc(50% - 7.5px);
+        padding: 10px;
+    }
+
+    footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
 }

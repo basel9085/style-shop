@@ -7,9 +7,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Style Shop</h1>
-        <nav>
+    <header class="navbar">
+        <h1 class="logo"><a href="#">Style Shop</a></h1>
+
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="nav-links" class="nav-links">
             <a href="#">Home</a>
             <a href="#shop">Shop</a>
             <a href="#contact">Contact</a>
@@ -53,5 +60,7 @@
         <p>Contact us: hello@styleshop.com</p>
         <p>&copy; 2026 Style Shop</p>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
